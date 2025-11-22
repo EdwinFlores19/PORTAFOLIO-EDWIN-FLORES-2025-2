@@ -37,11 +37,16 @@
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
                         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'scroll': 'scroll 20s linear infinite', /* Nueva animación horizontal */
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
                             '50%': { transform: 'translateY(-20px)' },
+                        },
+                        scroll: { /* Keyframes para el movimiento lateral */
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
                         }
                     },
                     screens: {
@@ -423,16 +428,22 @@
 
     <!-- TECH STACK MARQUEE -->
     <div class="py-8 md:py-10 bg-black border-y border-gray-800 overflow-hidden">
-        <div class="flex gap-12 md:gap-16 animate-[float_20s_linear_infinite] w-max">
+        <div class="flex gap-12 md:gap-16 animate-scroll w-max">
+            <!-- GRUPO 1 -->
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fab fa-python text-yellow-400"></i> PYTHON</div>
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-database text-blue-400"></i> SQL SERVER</div>
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-cube text-white"></i> SAP ABAP</div>
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-cloud text-blue-300"></i> S/4HANA</div>
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-brain text-pink-500"></i> AI AGENTS</div>
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fab fa-java text-orange-400"></i> JAVA</div>
-            <!-- Repetir para loop -->
+            
+            <!-- GRUPO 2 (DUPLICADO EXACTO PARA LOOP PERFECTO) -->
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fab fa-python text-yellow-400"></i> PYTHON</div>
             <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-database text-blue-400"></i> SQL SERVER</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-cube text-white"></i> SAP ABAP</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-cloud text-blue-300"></i> S/4HANA</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-brain text-pink-500"></i> AI AGENTS</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fab fa-java text-orange-400"></i> JAVA</div>
         </div>
     </div>
 
