@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edwin Flores | AI & Systems Architect</title>
+    <meta name="description" content="Portafolio de Edwin Flores: Ingeniero de Sistemas, Consultor SAP y Ganador de Innovación RIA.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes: Outfit (Moderna) y JetBrains Mono (Código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Iconos y Animaciones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Configuración de Tailwind Personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-cyan': '#00f3ff',
+                        'neon-purple': '#bc13fe',
+                        'deep-black': '#050505',
+                        'glass-bg': 'rgba(255, 255, 255, 0.03)',
+                        'sap-gold': '#F0AB00'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    },
+                    screens: {
+                        'xs': '475px', // Breakpoint extra para móviles pequeños
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Base & Reset */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden; /* Previene scroll horizontal indeseado en móvil */
+        }
+        
+        /* Canvas de Fondo */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+        }
+
+        /* Efectos de Texto */
+        .text-gradient {
+            background: linear-gradient(135deg, #00f3ff 0%, #bc13fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.15);
+        }
+
+        /* Efecto Glitch para el Nombre */
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        .glitch::before {
+            color: #00f3ff;
+            z-index: -1;
+            animation: glitch-effect 3s infinite;
+        }
+        .glitch::after {
+            color: #bc13fe;
+            z-index: -2;
+            animation: glitch-effect 2s infinite reverse;
+        }
+        @keyframes glitch-effect {
+            0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+            20% { clip-path: inset(80% 0 10% 0); transform: translate(2px, -2px); }
+            40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -2px); }
+            80% { clip-path: inset(70% 0 20% 0); transform: translate(-2px, 2px); }
+            100% { clip-path: inset(30% 0 50% 0); transform: translate(2px, -2px); }
+        }
+
+        /* Scrollbar Personalizado */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FONDO ANIMADO CON CANVAS -->
+    <canvas id="canvas-container"></canvas>
+
+    <!-- NAVBAR RESPONSIVE -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/10 bg-black/80 backdrop-blur-md transition-all duration-300" id="navbar">
+        <div class="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group z-50">
+                <div class="w-8 h-8 bg-gradient-to-br from-neon-cyan to-neon-purple rounded flex items-center justify-center font-bold text-black group-hover:rotate-12 transition-transform">E</div>
+                <span class="self-center text-xl font-bold tracking-widest font-mono group-hover:text-neon-cyan transition-colors">EDWIN.FS</span>
+            </a>
+            
+            <!-- Botón Menú Móvil (Hamburger) -->
+            <button id="mobile-menu-btn" class="md:hidden z-50 text-white hover:text-neon-cyan focus:outline-none transition-colors">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Menú Desktop -->
+            <div class="hidden md:block">
+                <ul class="font-medium flex flex-row space-x-8 rtl:space-x-reverse">
+                    <li><a href="#home" class="block py-2 px-3 text-white hover:text-neon-cyan transition-all relative group">Home<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-cyan transition-all group-hover:w-full"></span></a></li>
+                    <li><a href="#ria-project" class="block py-2 px-3 text-white hover:text-neon-cyan transition-all relative group">RIA Project<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-cyan transition-all group-hover:w-full"></span></a></li>
+                    <li><a href="#human" class="block py-2 px-3 text-white hover:text-neon-cyan transition-all relative group">Human Side<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-cyan transition-all group-hover:w-full"></span></a></li>
+                    <li><a href="#work" class="block py-2 px-3 text-white hover:text-neon-cyan transition-all relative group">Experience<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-cyan transition-all group-hover:w-full"></span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Menú Móvil (Overlay Full Screen) -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center md:hidden">
+            <ul class="text-center space-y-8">
+                <li><a href="#home" class="mobile-link text-3xl font-bold text-white hover:text-neon-cyan transition-colors">Home</a></li>
+                <li><a href="#ria-project" class="mobile-link text-3xl font-bold text-white hover:text-neon-cyan transition-colors">RIA Project</a></li>
+                <li><a href="#human" class="mobile-link text-3xl font-bold text-white hover:text-neon-cyan transition-colors">Human Side</a></li>
+                <li><a href="#work" class="mobile-link text-3xl font-bold text-white hover:text-neon-cyan transition-colors">Experience</a></li>
+            </ul>
+            <div class="absolute bottom-10 flex gap-6">
+                <a href="#" class="text-2xl text-gray-400"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-2xl text-gray-400"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center relative pt-24 pb-12 overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6 flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-12 z-10">
+            
+            <!-- Texto Hero -->
+            <div class="flex-1 text-center lg:text-left" data-aos="fade-right">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neon-cyan/30 bg-neon-cyan/10 text-neon-cyan text-xs md:text-sm font-mono mb-4 md:mb-6">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-cyan opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-neon-cyan"></span>
+                    </span>
+                    System Engineer & SAP Consultant
+                </div>
+                
+                <div class="glitch-wrapper mb-4 block">
+                    <!-- Tipografía escalable: 4xl en móvil -> 7xl en desktop -->
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-tight glitch" data-text="EDWIN FLORES">
+                        EDWIN FLORES
+                    </h1>
+                </div>
+                
+                <h2 class="text-xl sm:text-2xl lg:text-3xl text-gray-300 font-light mb-6 px-2 md:px-0">
+                    Construyendo el puente entre <span class="text-gradient font-bold">SAP Architecture</span> e <span class="text-gradient font-bold">Inteligencia Artificial</span>.
+                </h2>
+                
+                <p class="text-gray-400 text-base md:text-lg mb-8 max-w-xl mx-auto lg:mx-0 px-2 md:px-0">
+                    No solo escribo código; diseño ecosistemas digitales. Desde migraciones S/4HANA complejas hasta agentes inteligentes educativos.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start px-4 sm:px-0">
+                    <a href="#ria-project" class="px-6 py-4 bg-white text-black font-bold rounded-lg hover:bg-neon-cyan transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)] flex items-center justify-center gap-2 w-full sm:w-auto">
+                        <i class="fas fa-rocket"></i> Ver Proyecto RIA
+                    </a>
+                    <a href="URL_VIDEO" target="_blank" class="px-6 py-4 border border-white/20 text-white rounded-lg hover:border-neon-purple hover:bg-neon-purple/10 transition-all flex items-center justify-center gap-2 backdrop-blur-sm w-full sm:w-auto">
+                        <i class="fas fa-play"></i> Video Pitch
+                    </a>
+                </div>
+            </div>
+
+            <!-- Imagen Hero (Futurista) -->
+            <div class="flex-1 relative w-full max-w-xs sm:max-w-md lg:max-w-full mx-auto" data-aos="fade-left">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 mx-auto animate-float">
+                    <!-- Anillos decorativos -->
+                    <div class="absolute inset-0 border-2 border-neon-cyan/30 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute inset-4 border border-neon-purple/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                    
+                    <!-- Foto de Perfil -->
+                    <div class="absolute inset-2 rounded-full overflow-hidden border-4 border-black/50 shadow-2xl">
+                        <img src="img/perfil.jpg" alt="Edwin Flores" class="w-full h-full object-cover filter contrast-125">
+                    </div>
+                    
+                    <!-- Badge Flotante -->
+                    <div class="absolute -bottom-4 -right-4 glass-card px-4 py-2 rounded-xl flex items-center gap-3 shadow-lg border-l-4 border-neon-cyan z-20">
+                        <div class="text-2xl">🎓</div>
+                        <div class="text-left">
+                            <p class="text-xs text-gray-400 font-mono">ESTATUS</p>
+                            <p class="text-sm font-bold text-white">Tercio Superior USIL</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+            <i class="fas fa-chevron-down text-gray-500 text-xl"></i>
+        </div>
+    </section>
+
+    <!-- SECCIÓN RIA: PROYECTO ESTRELLA (Full Width Immersive) -->
+    <section id="ria-project" class="py-16 md:py-24 relative bg-gradient-to-b from-transparent via-neon-purple/5 to-transparent">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-10 md:mb-16" data-aos="fade-up">
+                <span class="text-neon-purple font-mono tracking-widest text-xs md:text-sm uppercase">Capstone Project 2025</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-2 leading-tight">Proyecto Agentes <br class="md:hidden">Inteligentes <span class="text-neon-cyan">(RIA)</span></h2>
+                <div class="w-24 h-1 bg-neon-purple mx-auto mt-4 rounded-full shadow-[0_0_15px_#bc13fe]"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Visual del Proyecto -->
+                <div class="lg:col-span-7 order-2 lg:order-1" data-aos="zoom-in-right">
+                    <div class="glass-card p-2 rounded-2xl md:tilt-element transform transition-all hover:scale-[1.01] md:hover:scale-[1.02]">
+                        <div class="relative overflow-hidden rounded-xl aspect-video bg-gray-900 group">
+                            <!-- Imagen Proyecto -->
+                            <img src="img/ria.jpg" alt="Simulador RIA" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                            
+                            <!-- Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                                <span class="text-white font-mono text-xs md:text-sm bg-neon-purple px-3 py-1 rounded">Unity 2D + Machine Learning</span>
+                            </div>
+                            
+                            <!-- Medalla Ganador -->
+                            <div class="absolute top-2 left-2 md:top-4 md:left-4 bg-yellow-500/20 backdrop-blur-md border border-yellow-500 text-yellow-400 px-3 py-1.5 md:px-4 md:py-2 rounded-lg font-bold flex items-center gap-2 shadow-lg text-xs md:text-base">
+                                <i class="fas fa-trophy md:text-xl"></i> 1er Puesto
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalles del Proyecto -->
+                <div class="lg:col-span-5 space-y-6 order-1 lg:order-2 text-center lg:text-left" data-aos="fade-left">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white">Serious Gaming para Educación en IA</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm md:text-base">
+                        Lideré el desarrollo de un simulador lúdico en <span class="text-neon-cyan">Unity 2D</span>. El sistema implementa algoritmos de aprendizaje supervisado donde un agente toma decisiones en tiempo real basado en datasets configurados por el usuario.
+                    </p>
+                    
+                    <!-- Tech Stack Grid -->
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-neon-cyan text-left">
+                            <h4 class="text-neon-cyan font-bold text-sm mb-1">Innovación</h4>
+                            <p class="text-xs text-gray-300">Algoritmos de Agentes Autónomos aplicados a la pedagogía.</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-neon-purple text-left">
+                            <h4 class="text-neon-purple font-bold text-sm mb-1">Gestión</h4>
+                            <p class="text-xs text-gray-300">Coordinación de equipo multidisciplinario y entrega ágil.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button class="text-white underline decoration-neon-cyan underline-offset-4 hover:text-neon-cyan transition text-sm">Ver Documentación Técnica &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN "HUMAN SIDE" (Bento Grid Style) -->
+    <section id="human" class="py-16 md:py-24 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 text-center md:text-left">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold">Más allá del Código</h2>
+                    <p class="text-gray-400 mt-2">Liderazgo, Arte y Compromiso Social</p>
+                </div>
+                <div class="hidden md:block w-1/3 h-[1px] bg-white/10 mb-2"></div>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 md:auto-rows-[300px]">
+                
+                <!-- Voluntariado (Grande) -->
+                <div class="md:col-span-2 glass-card rounded-2xl p-6 md:p-8 relative overflow-hidden group transition-all hover:border-pink-500/50 h-[350px] md:h-auto" data-aos="fade-up">
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-900/60 to-transparent z-0"></div>
+                    <!-- Foto Voluntariado -->
+                    <img src="img/voluntariado.jpg" class="absolute right-0 top-0 w-full md:w-1/2 h-full object-cover opacity-30 md:opacity-40 group-hover:scale-110 transition-transform duration-700 mask-image-linear" alt="Voluntariado">
+                    <div class="relative z-10 h-full flex flex-col justify-end">
+                        <div class="bg-pink-500 w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center mb-4 text-white text-lg md:text-xl shadow-[0_0_15px_#ec4899]">
+                            <i class="fas fa-hands-holding-heart"></i>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Voluntariado CAPE</h3>
+                        <p class="text-gray-300 text-sm md:text-base max-w-md">
+                            Liderazgo espiritual y apoyo emocional en Aldeas Infantiles Westfalia. Fortaleciendo valores y empatía, habilidades clave para liderar equipos humanos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Danza (Vertical) -->
+                <div class="md:row-span-2 glass-card rounded-2xl p-6 relative overflow-hidden group hover:border-orange-500/50 h-[300px] md:h-auto" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Foto Danza -->
+                    <img src="img/danza.jpg" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700" alt="Danza">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    <div class="relative z-10 h-full flex flex-col justify-end">
+                        <div class="bg-orange-500 w-10 h-10 rounded-full flex items-center justify-center mb-3 text-white shadow-[0_0_15px_#f97316]">
+                            <i class="fas fa-shoe-prints"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-1">Elenco de Danzas USIL</h3>
+                        <p class="text-sm text-gray-300">Disciplina, coordinación y pasión. El arte complementa la ingeniería.</p>
+                    </div>
+                </div>
+
+                <!-- Soft Skills (Pequeño) -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-center items-center text-center hover:bg-white/5 transition" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-users text-3xl md:text-4xl text-neon-cyan mb-4"></i>
+                    <h3 class="text-lg md:text-xl font-bold">Liderazgo</h3>
+                    <p class="text-sm text-gray-400 mt-2">Gestión de equipos y resolución de conflictos.</p>
+                </div>
+
+                <!-- Idiomas (Pequeño) -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-center items-center text-center hover:bg-white/5 transition" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-globe-americas text-3xl md:text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-lg md:text-xl font-bold">Inglés Avanzado</h3>
+                    <p class="text-sm text-gray-400 mt-2">Centro de Idiomas PUCP. Ready for Global Teams.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA PROFESIONAL (Timeline) -->
+    <section id="work" class="py-16 md:py-24 relative">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 md:mb-16" data-aos="fade-down">Trayectoria <span class="text-gradient">Profesional</span></h2>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Linea central (Desktop) / Lateral (Mobile) -->
+                <div class="absolute left-4 md:left-1/2 h-full w-0.5 bg-gradient-to-b from-neon-cyan via-neon-purple to-transparent transform md:-translate-x-1/2"></div>
+
+                <!-- Item 1: Seidor -->
+                <div class="relative mb-12 md:w-1/2 md:ml-auto md:pl-8 pl-12" data-aos="fade-left">
+                    <div class="absolute left-4 md:left-0 w-4 h-4 bg-neon-cyan rounded-full mt-6 border-4 border-black transform -translate-x-1/2 shadow-[0_0_10px_#00f3ff] z-10"></div>
+                    <div class="glass-card p-5 md:p-6 rounded-xl border-l-4 border-neon-cyan">
+                        <div class="flex flex-col sm:flex-row justify-between items-start mb-2 gap-2">
+                            <h3 class="text-lg md:text-xl font-bold text-white">Seidor Consulting</h3>
+                            <span class="text-xs font-mono text-neon-cyan bg-neon-cyan/10 px-2 py-1 rounded">Actual</span>
+                        </div>
+                        <p class="text-neon-purple font-medium text-sm mb-3">Trainee S/4HANA & Mentor IA</p>
+                        <ul class="text-sm text-gray-400 space-y-2 list-disc list-inside">
+                            <li>Liderazgo en migraciones (Bluefield) para mineras Top-Tier (Minsur, Antamina).</li>
+                            <li>Implementación de Agentes IA para automatizar estructuras WBS en SAP PS.</li>
+                            <li>Rollouts regionales y estandarización de procesos logísticos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 2: UNJFSC -->
+                <div class="relative mb-12 md:w-1/2 md:mr-auto md:pr-8 pl-12 md:pl-0 md:text-right" data-aos="fade-right">
+                    <!-- El punto de la línea de tiempo debe ajustarse en móvil -->
+                    <div class="absolute left-4 md:left-full w-4 h-4 bg-white rounded-full mt-6 border-4 border-black transform -translate-x-1/2 shadow-lg z-10"></div>
+                    <div class="glass-card p-5 md:p-6 rounded-xl border-l-4 md:border-l-0 md:border-r-4 border-white/50">
+                        <h3 class="text-lg md:text-xl font-bold text-white">UNJFSC</h3>
+                        <p class="text-gray-400 font-medium text-sm mb-3">Practicante de Sistemas</p>
+                        <ul class="text-sm text-gray-400 space-y-2 list-disc list-inside inline-block text-left md:text-right">
+                            <li>Optimización de bases de datos SQL Server y creación de diccionarios de datos.</li>
+                            <li>Modernización de aplicaciones usando .NET y Java.</li>
+                            <li>Automatización de flujos de gestión de incidencias TI.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK MARQUEE -->
+    <div class="py-8 md:py-10 bg-black border-y border-gray-800 overflow-hidden">
+        <div class="flex gap-12 md:gap-16 animate-[float_20s_linear_infinite] w-max">
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fab fa-python text-yellow-400"></i> PYTHON</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-database text-blue-400"></i> SQL SERVER</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-cube text-white"></i> SAP ABAP</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-cloud text-blue-300"></i> S/4HANA</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-brain text-pink-500"></i> AI AGENTS</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fab fa-java text-orange-400"></i> JAVA</div>
+            <!-- Repetir para loop -->
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fab fa-python text-yellow-400"></i> PYTHON</div>
+            <div class="flex items-center gap-2 text-gray-500 text-xl md:text-2xl font-bold"><i class="fas fa-database text-blue-400"></i> SQL SERVER</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-16 pb-8 px-6 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent opacity-50"></div>
+        
+        <h2 class="text-2xl md:text-3xl font-bold mb-6">¿Listo para innovar juntos?</h2>
+        <p class="text-gray-400 mb-8 max-w-xl mx-auto text-sm md:text-base">Actualmente buscando oportunidades Trainee para aplicar visión técnica y creativa.</p>
+        
+        <a href="mailto:ejuniorfloress@gmail.com" class="inline-block px-6 py-3 border border-neon-cyan text-neon-cyan rounded hover:bg-neon-cyan hover:text-black transition-all font-mono mb-12 text-sm md:text-base break-all">
+            ejuniorfloress@gmail.com
+        </a>
+
+        <div class="flex justify-center gap-8 mb-8">
+            <a href="https://www.linkedin.com/in/edwinflores19/" class="text-2xl text-gray-400 hover:text-white hover:scale-110 transition-transform"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-2xl text-gray-400 hover:text-white hover:scale-110 transition-transform"><i class="fab fa-github"></i></a>
+            <a href="#" class="text-2xl text-gray-400 hover:text-white hover:scale-110 transition-transform"><i class="fab fa-instagram"></i></a>
+        </div>
+
+        <p class="text-[10px] md:text-xs text-gray-600 font-mono">DESIGNED & CODED BY EDWIN FLORES © 2025</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // 1. Configuración AOS Responsive
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50, // Menor offset para móvil para que las animaciones se disparen antes
+            disable: 'mobile' // Opcional: Si prefieres desactivar animaciones en celus muy viejos, quita esta línea si las quieres siempre
+        });
+
+        // 2. LÓGICA MENÚ MÓVIL
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden'; // Bloquear scroll
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times text-2xl"></i>';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = 'auto'; // Activar scroll
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars text-2xl"></i>';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // Cerrar menú al hacer click en un enlace
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // 3. CANVAS BACKGROUND LOGIC
+        const canvas = document.getElementById('canvas-container');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+
+        let mouse = {
+            x: null,
+            y: null,
+            radius: (canvas.height/80) * (canvas.width/80)
+        }
+
+        window.addEventListener('mousemove', function(event) {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        // Soporte básico para touch (opcional, para que no falle)
+        window.addEventListener('touchmove', function(event) {
+            mouse.x = event.touches[0].clientX;
+            mouse.y = event.touches[0].clientY;
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = '#00f3ff';
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+
+                // Interacción mouse solo si no es móvil (para ahorrar batería/rendimiento) o ajustar radio
+                if (window.innerWidth > 768) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx*dx + dy*dy);
+                    if (distance < mouse.radius + this.size){
+                        if (mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                            this.x += 10;
+                        }
+                        if (mouse.x > this.x && this.x > this.size * 10) {
+                            this.x -= 10;
+                        }
+                        if (mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                            this.y += 10;
+                        }
+                        if (mouse.y > this.y && this.y > this.size * 10) {
+                            this.y -= 10;
+                        }
+                    }
+                }
+                
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            // Menos partículas en móvil para mejor rendimiento
+            let divider = window.innerWidth < 768 ? 15000 : 9000;
+            let numberOfParticles = (canvas.height * canvas.width) / divider;
+            
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                let color = '#00f3ff';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0,0,innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            // Distancia de conexión menor en móviles
+            let connectDistance = window.innerWidth < 768 ? (canvas.width/10) * (canvas.height/10) : (canvas.width/7) * (canvas.height/7);
+
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < connectDistance) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = 'rgba(0, 243, 255,' + opacityValue + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        window.addEventListener('resize', function(){
+            resizeCanvas();
+            mouse.radius = ((canvas.height/80) * (canvas.height/80));
+            init();
+        });
+
+        init();
+        animate();
+
+        // 4. TILT EFFECT (Solo Desktop)
+        if (window.innerWidth > 768) {
+            const tiltElements = document.querySelectorAll('.tilt-element');
+            // ... (Lógica tilt existente) ...
+            tiltElements.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -10;
+                    const rotateY = ((x - centerX) / centerX) * 10;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+    </script>
+</body>
+</html>
